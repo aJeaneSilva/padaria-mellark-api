@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padaria Mellark</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #181412;
+            color: #f5ebe0;
+        }
+
+        .navbar-mellark {
+            background: linear-gradient(90deg, #2b1d14, #5c3317);
+            border-bottom: 2px solid #d4a373;
+        }
+
+        .card-mellark {
+            background-color: #241e1b;
+            border: 1px solid #4a3728;
+            color: #f5ebe0;
+        }
+
+        .btn-mellark {
+            background-color: #d4a373;
+            color: #181412;
+            font-weight: 600;
+        }
+
+            .btn-mellark:hover {
+                background-color: #e6b88a;
+                color: #181412;
+            }
+
+        .badge-distrito {
+            background-color: #8c4a27;
+            color: #fff3e6;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mellark mb-4">
+        <div class="container">
+            <span class="navbar-brand fw-bold d-flex align-items-center gap-2">
+                <img src="logo1.jpeg" alt="Logo Padaria Mellark" width="28" height="28" class="rounded-circle">
+                <span>Padaria Mellark</span>
+            </span>
+            <div class="d-flex align-items-center gap-2" id="areaStatusUsuario">
+                <span class="badge bg-secondary" id="badgePerfil">Visitante</span>
+                <button class="btn btn-sm btn-outline-light d-none" id="btnLogout" onclick="fazerLogout()">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <div id="alertaGlobal" class="alert d-none" role="alert"></div>
+
+        <!-- Acesso e Cadastro de Cliente -->
+        <div class="card card-mellark mb-4" id="cardAcesso">
+            <div class="card-body">
+                <div class="d-flex gap-2 mb-3">
+                    <button type="button" class="btn btn-sm btn-mellark" id="btnAbaLogin" onclick="mostrarAba('login')">Entrar</button>
+                    <button type="button" class="btn btn-sm btn-outline-warning" id="btnAbaCadastro" onclick="mostrarAba('cadastro')">Criar conta de cliente</button>
+                </div>
+
+                <!-- Login JWT -->
+                <div id="boxLogin">
+                    <h5 class="card-title mb-3">Acesso à Padaria Mellark</h5>
+                    <form id="formLogin" class="row g-2 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label">Usuário:</label>
+                            <input type="text" class="form-control" id="loginUsuario" placeholder="Admin ou Cliente?" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Senha única:</label>
+                            <input type="password" class="form-control" id="loginSenha" placeholder="Digite a senha:" required>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-mellark w-100">Entrar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Cadastro de Cliente -->
+                <div id="boxCadastro" class="d-none">
+                    <h5 class="card-title mb-3">Criar Conta de Cliente</h5>
+                    <form id="formCadastro" class="row g-2 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label">Nome de usuário</label>
+                            <input type="text" class="form-control" id="cadastroUsuario" placeholder="Ex.: Jerne" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Senha única</label>
+                            <input type="password" class="form-control" id="cadastroSenha" placeholder="Digite a senha:" required>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-mellark w-100">Cadastrar Cliente</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aviso para Visitante -->
+        <div class="card card-mellark mb-4" id="avisoVisitante">
+            <div class="card-body text-center py-4">
+                <p class="h5 mb-0">Faça login como <strong>Admin</strong> ou <strong>Cliente</strong> (ou crie uma conta de cliente) para ver a vitrine.</p>
+            </div>
+        </div>
+
+        <!-- Formulário Admin (Cadastrar / Editar Produto) -->
+        <div class="card card-mellark mb-4 d-none" id="cardFormProduto">
+            <div class="card-body">
+                <h5 class="card-title mb-3" id="tituloFormProduto">Novo Produto — Padaria Mellark</h5>
+                <form id="formProduto" class="row g-3">
+                    <input type="hidden" id="produtoId">
+                    <div class="col-md-4">
+                        <label class="form-label">Nome</label>
+                        <input type="text" class="form-control" id="produtoNome" placeholder="Ex.: Pão de Centeio" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Sabor / Descrição</label>
+                        <input type="text" class="form-control" id="produtoSabor" placeholder="Ex.: Centeio com toque de mel">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Categoria</label>
+                        <select class="form-select" id="produtoCategoriaId" required></select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Preço (R$)</label>
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="produtoPreco" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Estoque</label>
+                        <input type="number" min="0" class="form-control" id="produtoEstoque" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Referência</label>
+                        <input type="text" class="form-control" id="produtoDistrito" placeholder="Ex.: Distrito 12 ou Capital">
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-mellark">Salvar Produto</button>
+                        <button type="button" class="btn btn-outline-secondary d-none" id="btnCancelarEdicao" onclick="limparFormulario()">Cancelar Edição</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Vitrine de Produtos -->
+        <div id="secaoProdutos" class="d-none">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <div>
+                    <h4 class="mb-0">Padaria Mellark — Produtos</h4>
+                    <small class="text-secondary">Linhas disponíveis: <strong>Pães de Panem</strong> e <strong>Bolos da Capital</strong></small>
+                </div>
+                <button class="btn btn-sm btn-outline-warning" onclick="carregarProdutos()">Atualizar Lista</button>
+            </div>
+
+            <div class="row g-3" id="listaProdutos"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
